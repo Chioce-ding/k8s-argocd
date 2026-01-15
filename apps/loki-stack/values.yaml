@@ -1,22 +1,21 @@
-
 loki:
   enabled: true
   persistence:
     enabled: true
     accessModes: ["ReadWriteOnce"]
     size: 20Gi
-    storageClassName: nfs-client
+    storageClassName: nfs-client  # 确保这与你的 StorageClass 名字一致
 
 promtail:
   enabled: true
-  config:
-    logLevel: info
-    serverPort: 3101
+  # 自动抓取节点上的容器日志
 
 grafana:
   enabled: true
   sidecar:
     datasources:
       enabled: true
+      label: grafana_datasource
+      labelValue: "1"
   service:
-    type: NodePort
+    type: NodePort  # 方便你直接通过节点 IP 访问界面
