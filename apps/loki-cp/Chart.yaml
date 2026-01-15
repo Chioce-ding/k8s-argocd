@@ -1,0 +1,11 @@
+apiVersion: v2
+name: loki-stack
+version: 2.10.2
+description: Loki-stack offline local chart
+dependencies:
+  - name: loki
+    version: 2.10.2
+  - name: promtail
+    version: 2.10.2
+  - name: grafana
+    version: 2.10.2
