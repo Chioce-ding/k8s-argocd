@@ -1,0 +1,22 @@
+
+loki:
+  enabled: true
+  persistence:
+    enabled: true
+    accessModes: ["ReadWriteOnce"]
+    size: 20Gi
+    storageClassName: nfs-client
+
+promtail:
+  enabled: true
+  config:
+    logLevel: info
+    serverPort: 3101
+
+grafana:
+  enabled: true
+  sidecar:
+    datasources:
+      enabled: true
+  service:
+    type: NodePort
